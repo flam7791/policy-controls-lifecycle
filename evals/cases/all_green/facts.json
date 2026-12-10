@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "tool": "pcl",
+    "version": "0.1.0",
+    "sample_data": true,
+    "status": "PROPOSALS for the Data and AI Governance Council; control status rests on the test log, not a compliance opinion"
+  },
+  "organisation": "Northwind Group (fictional insurer with three business units)",
+  "as_of": "2026-11-30",
+  "rules_version": "2026-12-10",
+  "thresholds": {
+    "test_grace_months": 1,
+    "review_overdue_high_days": 90,
+    "attestation_target_pct": 95,
+    "attestation_high_below_pct": 80,
+    "expiring_within_days": 30,
+    "exceptions_per_requirement_signal": 3
+  },
+  "summary": {
+    "policies": 1,
+    "by_rag": {
+      "red": 0,
+      "amber": 0,
+      "green": 1
+    },
+    "policies_review_overdue": 0,
+    "requirements": 3,
+    "requirements_with_effective_control": 3,
+    "requirements_without_control": 0,
+    "controls": 3,
+    "controls_by_status": {
+      "effective": 3,
+      "ineffective": 0,
+      "overdue": 0,
+      "not tested": 0
+    },
+    "key_controls": 2,
+    "key_controls_effective": 2,
+    "key_controls_effective_independently_tested": 1,
+    "exceptions_active": 0,
+    "exceptions_expired_not_closed": 0,
+    "issues_open": 0,
+    "issues_overdue": 0,
+    "attestation_lowest_pct": null,
+    "findings": {
+      "high": 0,
+      "medium": 0,
+      "low": 1
+    },
+    "decisions": 0
+  },
+  "decisions_for_council": [],
+  "policies": [
+    {
+      "id": "POL-01",
+      "title": "Data Governance Policy",
+      "version": "3.0",
+      "status": "approved",
+      "owner": "Chief Data Officer",
+      "approver": "Data and AI Governance Council",
+      "approved_on": "2026-01-15",
+      "review_months": 12,
+      "next_review": "2027-01-15",
+      "review_days_overdue": 0,
+      "requirements": [
+        {
+          "id": "R01",
+          "text": "Every critical data element has a named data owner and data steward.",
+          "refs": [
+            "DAMA-DMBOK: Data Governance"
+          ],
+          "controls": [
+            "C01"
+          ],
+          "effective_controls": [
+            "C01"
+          ],
+          "exceptions": [],
+          "coverage": "effective control"
+        },
+        {
+          "id": "R02",
+          "text": "Data-quality issues on critical data are acknowledged by the owner's team within 5 working days.",
+          "refs": [
+            "DAMA-DMBOK: Data Quality"
+          ],
+          "controls": [
+            "C02"
+          ],
+          "effective_controls": [
+            "C02"
+          ],
+          "exceptions": [],
+          "coverage": "effective control"
+        },
+        {
+          "id": "R03",
+          "text": "New data sources are registered in the data catalogue before they feed management or regulatory reporting.",
+          "refs": [
+            "DAMA-DMBOK: Metadata"
+          ],
+          "controls": [
+            "C03"
+          ],
+          "effective_controls": [
+            "C03"
+          ],
+          "exceptions": [],
+          "coverage": "effective control"
+        }
+      ],
+      "requirements_with_effective_control": 3,
+      "coverage_pct": 100,
+      "findings": [
+        {
+          "code": "T6",
+          "severity": "low",
+          "object": "C02",
+          "text": "key control effective on first-line testing only, no independent test: last tested by the first line on 2026-11-28"
+        }
+      ],
+      "rag": "green",
+      "attestation": []
+    }
+  ],
+  "controls": [
+    {
+      "id": "C01",
+      "title": "Quarterly ownership review of the critical data element register",
+      "owner": "Data Governance Office",
+      "type": "detective",
+      "automated": false,
+      "key": true,
+      "frequency_months": 3,
+      "requirements": [
+        "R01"
+      ],
+      "tests": 2,
+      "last_test": "2026-09-22",
+      "last_result": "pass",
+      "next_test_due": "2027-01-22",
+      "status": "effective",
+      "independently_tested": true,
+      "findings": []
+    },
+    {
+      "id": "C02",
+      "title": "Monitoring of the issue acknowledgement SLA",
+      "owner": "Data Governance Office",
+      "type": "detective",
+      "automated": true,
+      "key": true,
+      "frequency_months": 1,
+      "requirements": [
+        "R02"
+      ],
+      "tests": 3,
+      "last_test": "2026-11-28",
+      "last_result": "pass",
+      "next_test_due": "2027-01-28",
+      "status": "effective",
+      "independently_tested": false,
+      "findings": [
+        {
+          "code": "T6",
+          "severity": "low",
+          "object": "C02",
+          "text": "key control effective on first-line testing only, no independent test: last tested by the first line on 2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Catalogue registration gate in the data platform",
+      "owner": "Head of Data Platform",
+      "type": "preventive",
+      "automated": true,
+      "key": false,
+      "frequency_months": 3,
+      "requirements": [
+        "R03"
+      ],
+      "tests": 1,
+      "last_test": "2026-09-15",
+      "last_result": "pass",
+      "next_test_due": "2027-01-15",
+      "status": "effective",
+      "independently_tested": true,
+      "findings": []
+    }
+  ],
+  "exceptions": [],
+  "attestations": [],
+  "issues": [
+    {
+      "id": "ISS-02",
+      "control": "C02",
+      "raised_on": "2026-06-10",
+      "due_on": "2026-08-31",
+      "owner": "Data Governance Office",
+      "status": "closed",
+      "closed_on": "2026-08-20",
+      "overdue": false,
+      "days_overdue": 0
+    }
+  ],
+  "framework_findings": []
+}

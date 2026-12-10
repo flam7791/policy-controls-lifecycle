@@ -1,0 +1,66 @@
+{
+  "organisation": "Northwind Group (fictional insurer with three business units)",
+  "business_units": ["Retail", "Commercial", "Operations"],
+  "policies": [
+    {"id": "POL-01", "title": "Data Governance Policy", "version": "3.0", "status": "approved", "owner": "Chief Data Officer",
+     "approver": "Data and AI Governance Council", "approved_on": "2026-01-15", "review_months": 12, "attestation": false,
+     "requirements": [
+       {"id": "R01", "text": "Every critical data element has a named data owner and data steward.", "refs": ["DAMA-DMBOK: Data Governance"]},
+       {"id": "R02", "text": "Data-quality issues on critical data are acknowledged by the owner's team within 5 working days.", "refs": ["DAMA-DMBOK: Data Quality"]},
+       {"id": "R03", "text": "New data sources are registered in the data catalogue before they feed management or regulatory reporting.", "refs": ["DAMA-DMBOK: Metadata"]}
+     ]},
+    {"id": "POL-02", "title": "Data Quality Standard", "version": "2.1", "status": "approved", "owner": "Head of Data Governance",
+     "approver": "Data and AI Governance Council", "approved_on": "2026-03-01", "review_months": 12, "attestation": false,
+     "requirements": [
+       {"id": "R04", "text": "Every critical data element has data-quality rules with thresholds.", "refs": ["DAMA-DMBOK: Data Quality"]},
+       {"id": "R05", "text": "Risk reports reconcile to the general ledger every month.", "refs": ["DAMA-DMBOK: Data Quality"]},
+       {"id": "R06", "text": "Data-quality breaches above threshold are reported to the data owner every month.", "refs": ["DAMA-DMBOK: Data Quality"]}
+     ]},
+    {"id": "POL-03", "title": "Records Retention Standard", "version": "1.4", "status": "approved", "owner": "Head of Records Management",
+     "approver": "Data and AI Governance Council", "approved_on": "2024-06-01", "review_months": 12, "attestation": false,
+     "requirements": [
+       {"id": "R07", "text": "Records are kept for the period in the retention schedule, then deleted or reviewed.", "refs": ["GDPR Art. 5(1)(e)", "DAMA-DMBOK: Document and Content Management"]},
+       {"id": "R08", "text": "A legal hold suspends the deletion of the records it covers.", "refs": ["DAMA-DMBOK: Document and Content Management"]}
+     ]},
+    {"id": "POL-04", "title": "AI Use Policy", "version": "1.0", "status": "approved", "owner": "Chief Data Officer",
+     "approver": "Data and AI Governance Council", "approved_on": "2026-02-01", "review_months": 12, "attestation": true,
+     "requirements": [
+       {"id": "R09", "text": "Every AI system in use is registered in the AI inventory with an accountable owner.", "refs": ["ISO/IEC 42001"]},
+       {"id": "R10", "text": "Staff who use AI tools complete AI literacy training.", "refs": ["EU AI Act Art. 4"]},
+       {"id": "R11", "text": "Personal data is not entered into public generative AI tools.", "refs": ["GDPR Art. 5(1)(f)"]},
+       {"id": "R12", "text": "A high-impact AI use has an impact assessment before go-live.", "refs": ["ISO/IEC 42001"]}
+     ]},
+    {"id": "POL-05", "title": "AI Model Risk Standard", "version": "0.9", "status": "draft", "owner": "Head of Model Risk",
+     "approver": "Data and AI Governance Council", "approved_on": null, "review_months": 12, "attestation": false,
+     "requirements": [
+       {"id": "R13", "text": "AI models are independently validated before use and at least once a year.", "refs": ["Model risk management practice"]},
+       {"id": "R14", "text": "Model performance is monitored against thresholds set at validation.", "refs": ["ISO/IEC 42001"]}
+     ]},
+    {"id": "POL-06", "title": "Data Classification and Access Standard", "version": "2.0", "status": "approved", "owner": "Chief Information Security Officer",
+     "approver": "Data and AI Governance Council", "approved_on": "2026-05-01", "review_months": 12, "attestation": true,
+     "requirements": [
+       {"id": "R15", "text": "Data is classified when it is created.", "refs": ["DAMA-DMBOK: Data Security"]},
+       {"id": "R16", "text": "Access to restricted data is recertified every quarter.", "refs": ["GDPR Art. 32", "DAMA-DMBOK: Data Security"]},
+       {"id": "R17", "text": "Restricted data is not sent outside the group without approval.", "refs": ["GDPR Art. 32"]}
+     ]}
+  ],
+  "controls": [
+    {"id": "C01", "title": "Quarterly ownership review of the critical data element register", "requirements": ["R01"], "owner": "Data Governance Office", "type": "detective", "automated": false, "frequency_months": 3, "key": true},
+    {"id": "C02", "title": "Monitoring of the issue acknowledgement SLA", "requirements": ["R02"], "owner": "Data Governance Office", "type": "detective", "automated": true, "frequency_months": 1, "key": true},
+    {"id": "C03", "title": "Catalogue registration gate in the data platform", "requirements": ["R03"], "owner": "Head of Data Platform", "type": "preventive", "automated": true, "frequency_months": 3, "key": false},
+    {"id": "C04", "title": "Coverage check of data-quality rules on critical data elements", "requirements": ["R04"], "owner": "Head of Data Governance", "type": "detective", "automated": true, "frequency_months": 1, "key": true},
+    {"id": "C05", "title": "Monthly reconciliation of risk reports to the general ledger", "requirements": ["R05"], "owner": "Head of Finance Reporting", "type": "detective", "automated": false, "frequency_months": 1, "key": true},
+    {"id": "C06", "title": "Quarterly sweep of records past their retention period", "requirements": ["R07"], "owner": "Head of Records Management", "type": "detective", "automated": false, "frequency_months": 3, "key": false},
+    {"id": "C07", "title": "Legal-hold flag blocks deletion", "requirements": ["R08"], "owner": "Head of Records Management", "type": "preventive", "automated": true, "frequency_months": 12, "key": false},
+    {"id": "C08", "title": "Reconciliation of the AI inventory with procurement and expense data", "requirements": ["R09"], "owner": "AI Governance Lead", "type": "detective", "automated": false, "frequency_months": 3, "key": true},
+    {"id": "C09", "title": "Tracking of AI literacy training completion", "requirements": ["R10"], "owner": "Head of Learning", "type": "detective", "automated": true, "frequency_months": 1, "key": false},
+    {"id": "C10", "title": "Web gateway blocks unapproved generative AI sites", "requirements": ["R11"], "owner": "Chief Information Security Officer", "type": "preventive", "automated": true, "frequency_months": 3, "key": true},
+    {"id": "C11", "title": "AI impact assessment gate at the change board", "requirements": ["R12"], "owner": "AI Governance Lead", "type": "preventive", "automated": false, "frequency_months": 3, "key": true},
+    {"id": "C12", "title": "Independent validation schedule for AI models", "requirements": ["R13"], "owner": "Head of Model Risk", "type": "detective", "automated": false, "frequency_months": 3, "key": true},
+    {"id": "C13", "title": "Model performance monitoring against thresholds", "requirements": ["R14"], "owner": null, "type": "detective", "automated": true, "frequency_months": 1, "key": false},
+    {"id": "C14", "title": "Default classification label on new documents", "requirements": ["R15"], "owner": "Chief Information Security Officer", "type": "preventive", "automated": true, "frequency_months": 3, "key": false},
+    {"id": "C15", "title": "Quarterly recertification of access to restricted data", "requirements": ["R16"], "owner": "Head of Identity and Access Management", "type": "detective", "automated": false, "frequency_months": 3, "key": true},
+    {"id": "C16", "title": "Data-loss prevention rule on outbound email", "requirements": ["R17"], "owner": "Chief Information Security Officer", "type": "preventive", "automated": true, "frequency_months": 1, "key": true},
+    {"id": "C17", "title": "Annual review of data-sharing agreements", "requirements": [], "owner": "Head of Procurement", "type": "detective", "automated": false, "frequency_months": 12, "key": false}
+  ]
+}

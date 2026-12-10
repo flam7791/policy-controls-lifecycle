@@ -1,0 +1,26 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Unit tests (lifecycle, coverage, control testing, exceptions, attestations, decisions, paper checker)
+        run: python -m unittest discover -s tests -v
+      - name: Framework is valid
+        run: PYTHONPATH=src python -m pcl validate
+      - name: Example output is reproducible
+        run: |
+          PYTHONPATH=src python -m pcl run --as-of 2026-11-30 --out reports/latest --sample
+          diff -r -x paper.md reports/latest reports/example
+      - name: Paper eval (example paper uses only facts.json and makes no compliance claim)
+        run: python evals/check_paper.py reports/example/facts.json reports/example/paper.md
+      - name: Skill limits
+        run: python tools/check_limits.py --platform claude-skill agent/policy-review
+      - name: Scrub for internal material
+        run: python tools/scrub_check.py .

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or refer to this software, please cite it as below."
+type: software
+title: policy-controls-lifecycle
+abstract: "Policy lifecycle, control testing, exceptions and attestations for a data and AI governance framework, with the decisions for the governance council and an agent that drafts its paper on evidence, never as a compliance opinion."
+authors:
+  - given-names: Flavio
+    family-names: Mericio
+version: 0.1.0
+date-released: "2026-12-10"
+license: MIT
+repository-code: "https://github.com/flam7791/policy-controls-lifecycle"
+url: "https://github.com/flam7791/policy-controls-lifecycle"
+keywords:
+  - data-governance
+  - ai-governance
+  - policy-management
+  - internal-controls
+  - grc

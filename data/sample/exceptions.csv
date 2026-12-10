@@ -1,0 +1,6 @@
+id,requirement,business_unit,reason,compensating_control,approved_by,approved_on,expires_on,status
+EX-01,R16,Commercial,Legacy CRM cannot export its access lists,Manual review by IT security twice a year,Chief Information Security Officer,2026-01-15,2026-07-31,active
+EX-02,R16,Operations,Mainframe access groups are not in the identity platform,,Chief Information Security Officer,2026-04-01,2027-03-31,active
+EX-03,R16,Retail,Outsourced call-centre platform manages its own access,Contractual access attestation from the supplier each quarter,Chief Information Security Officer,2026-06-20,2026-12-20,active
+EX-04,R11,Commercial,Pilot of a public translation tool for broker documents,Only anonymised text may be translated,Chief Data Officer,2026-09-01,2027-01-31,active
+EX-05,R07,Operations,Archive migration in progress,Deletion queue held and logged,Head of Records Management,2026-05-01,2027-06-30,active

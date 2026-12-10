@@ -1,0 +1,15 @@
+[project]
+name = "pcl"
+version = "0.1.0"
+description = "Policy lifecycle, control testing, exceptions and attestations for data and AI governance."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Flavio Mericio"}]
+dependencies = []
+
+[project.scripts]
+pcl = "pcl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

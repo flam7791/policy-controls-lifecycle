@@ -1,0 +1,26 @@
+date,control,result,tested_by,evidence
+2026-06-20,C01,pass,second line,ownership review minutes Q2
+2026-09-22,C01,pass,second line,ownership review minutes Q3
+2026-09-30,C02,pass,first line,SLA dashboard export September
+2026-10-31,C02,pass,first line,SLA dashboard export October
+2026-11-28,C02,pass,first line,SLA dashboard export November
+2026-09-15,C03,pass,second line,sample of 25 new sources
+2026-10-31,C04,pass,first line,rule coverage report October
+2026-11-28,C04,pass,first line,rule coverage report November
+2026-08-31,C05,pass,second line,reconciliation pack August
+2026-09-30,C05,fail,second line,reconciliation pack September: 3 unexplained breaks
+2026-10-31,C05,fail,second line,reconciliation pack October: 2 unexplained breaks
+2026-03-25,C06,pass,first line,retention sweep log Q1
+2026-02-10,C07,pass,second line,legal-hold deletion test
+2026-07-15,C08,pass,second line,inventory reconciliation Q2
+2026-10-14,C08,pass,second line,inventory reconciliation Q3
+2026-08-31,C09,pass,first line,training completion report August
+2026-09-10,C10,pass,second line,blocked-site test results
+2026-09-25,C11,pass,second line,sample of 10 change records
+2026-10-20,C12,pass,second line,validation schedule review
+2026-10-31,C13,pass,first line,monitoring dashboard October
+2026-09-18,C14,pass,first line,sample of 40 new documents
+2026-06-28,C15,pass,second line,recertification evidence Q2
+2026-09-29,C15,fail,second line,recertification evidence Q3: Commercial not completed
+2026-10-31,C16,pass,first line,DLP rule test October
+2026-11-27,C16,pass,first line,DLP rule test November

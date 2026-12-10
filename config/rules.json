@@ -1,0 +1,42 @@
+{
+  "_about": "Policy lifecycle and control rules. Thresholds are illustrative policy for the sample organisation, not a standard: set your own with the second line and the governance council. Changing a threshold is a release (see OPERATIONS.md).",
+  "version": "2026-12-10",
+  "test_grace_months": 1,
+  "review_overdue_high_days": 90,
+  "attestation_target_pct": 95,
+  "attestation_high_below_pct": 80,
+  "expiring_within_days": 30,
+  "exceptions_per_requirement_signal": 3,
+  "findings": {
+    "L1": {"severity": "medium", "text": "policy review overdue"},
+    "L2": {"severity": "medium", "text": "policy still in draft while its requirements are tested as if in force"},
+    "L3": {"severity": "high", "text": "policy has no owner or approver"},
+    "K1": {"severity": "high", "text": "requirement has no control: not operationalised"},
+    "K2": {"severity": "medium", "text": "control has no owner"},
+    "K3": {"severity": "low", "text": "control is not mapped to any requirement"},
+    "T1": {"severity": "medium", "text": "control test overdue for its frequency"},
+    "T2": {"severity": "medium", "text": "control never tested"},
+    "T3": {"severity": "medium", "text": "last control test failed"},
+    "T4": {"severity": "high", "text": "key control failed in consecutive tests"},
+    "T5": {"severity": "high", "text": "failed test with no issue raised"},
+    "T6": {"severity": "low", "text": "key control effective on first-line testing only, no independent test"},
+    "I1": {"severity": "medium", "text": "remediation issue past its due date"},
+    "E1": {"severity": "high", "text": "exception expired but not closed in the register"},
+    "E2": {"severity": "medium", "text": "exception has no compensating control"},
+    "E3": {"severity": "low", "text": "exception expires soon"},
+    "E4": {"severity": "medium", "text": "several business units hold exceptions to the same requirement"},
+    "A1": {"severity": "medium", "text": "attestation below target"}
+  },
+  "escalate_to_high": {"L1": "more than review_overdue_high_days overdue", "T1": "key control", "T2": "key control", "T3": "key control", "A1": "below attestation_high_below_pct"},
+  "options": {
+    "review": ["re-approve the current version with a dated review", "revise the policy before re-approval", "retire the policy"],
+    "control": ["approve a remediation plan with dates", "add a compensating control until the control passes", "escalate to the risk committee"],
+    "coverage": ["assign a control owner and design a control by a date", "accept the gap as a recorded risk with an expiry"],
+    "testing": ["test the control before the next council", "accept the gap as a recorded risk until the next test"],
+    "issue": ["raise an issue with an owner and a due date", "accept the failure as a recorded risk until the next test"],
+    "exception": ["renew the exception with a new expiry and a compensating control", "require remediation by a date", "escalate to the risk committee"],
+    "requirement": ["revise the requirement", "keep the requirement and fund remediation in the business units concerned"],
+    "attestation": ["set a completion deadline and report again next month", "escalate to the business unit's executive"],
+    "ownership": ["name an owner and an approver", "retire the policy"]
+  }
+}

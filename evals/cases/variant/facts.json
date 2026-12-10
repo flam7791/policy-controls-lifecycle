@@ -1,0 +1,1249 @@
+{
+  "meta": {
+    "tool": "pcl",
+    "version": "0.1.0",
+    "sample_data": true,
+    "status": "PROPOSALS for the Data and AI Governance Council; control status rests on the test log, not a compliance opinion"
+  },
+  "organisation": "Northwind Group (fictional insurer with three business units)",
+  "as_of": "2027-02-28",
+  "rules_version": "2026-12-10",
+  "thresholds": {
+    "test_grace_months": 1,
+    "review_overdue_high_days": 90,
+    "attestation_target_pct": 95,
+    "attestation_high_below_pct": 80,
+    "expiring_within_days": 30,
+    "exceptions_per_requirement_signal": 3
+  },
+  "summary": {
+    "policies": 6,
+    "by_rag": {
+      "red": 4,
+      "amber": 0,
+      "green": 2
+    },
+    "policies_review_overdue": 2,
+    "requirements": 17,
+    "requirements_with_effective_control": 9,
+    "requirements_without_control": 0,
+    "controls": 18,
+    "controls_by_status": {
+      "effective": 10,
+      "ineffective": 0,
+      "overdue": 7,
+      "not tested": 1
+    },
+    "key_controls": 10,
+    "key_controls_effective": 5,
+    "key_controls_effective_independently_tested": 2,
+    "exceptions_active": 2,
+    "exceptions_expired_not_closed": 2,
+    "issues_open": 0,
+    "issues_overdue": 0,
+    "attestation_lowest_pct": 84.0,
+    "findings": {
+      "high": 7,
+      "medium": 10,
+      "low": 4
+    },
+    "decisions": 7
+  },
+  "decisions_for_council": [
+    {
+      "item": "C01",
+      "policy": "POL-01",
+      "kind": "testing",
+      "finding": "T1",
+      "reason": "control test overdue for its frequency: last tested 2026-09-22, every 3 months; key control",
+      "options": [
+        "test the control before the next council",
+        "accept the gap as a recorded risk until the next test"
+      ]
+    },
+    {
+      "item": "C08",
+      "policy": "POL-04",
+      "kind": "testing",
+      "finding": "T1",
+      "reason": "control test overdue for its frequency: last tested 2026-10-14, every 3 months; key control",
+      "options": [
+        "test the control before the next council",
+        "accept the gap as a recorded risk until the next test"
+      ]
+    },
+    {
+      "item": "C10",
+      "policy": "POL-04",
+      "kind": "testing",
+      "finding": "T1",
+      "reason": "control test overdue for its frequency: last tested 2026-09-10, every 3 months; key control",
+      "options": [
+        "test the control before the next council",
+        "accept the gap as a recorded risk until the next test"
+      ]
+    },
+    {
+      "item": "C11",
+      "policy": "POL-04",
+      "kind": "testing",
+      "finding": "T1",
+      "reason": "control test overdue for its frequency: last tested 2026-09-25, every 3 months; key control",
+      "options": [
+        "test the control before the next council",
+        "accept the gap as a recorded risk until the next test"
+      ]
+    },
+    {
+      "item": "EX-04",
+      "policy": "POL-04",
+      "kind": "exception",
+      "finding": "E1",
+      "reason": "exception expired but not closed in the register: R11, Commercial, expired 2027-01-31",
+      "options": [
+        "renew the exception with a new expiry and a compensating control",
+        "require remediation by a date",
+        "escalate to the risk committee"
+      ]
+    },
+    {
+      "item": "C12",
+      "policy": "POL-05",
+      "kind": "testing",
+      "finding": "T1",
+      "reason": "control test overdue for its frequency: last tested 2026-10-20, every 3 months; key control",
+      "options": [
+        "test the control before the next council",
+        "accept the gap as a recorded risk until the next test"
+      ]
+    },
+    {
+      "item": "EX-03",
+      "policy": "POL-06",
+      "kind": "exception",
+      "finding": "E1",
+      "reason": "exception expired but not closed in the register: R16, Retail, expired 2026-12-20",
+      "options": [
+        "renew the exception with a new expiry and a compensating control",
+        "require remediation by a date",
+        "escalate to the risk committee"
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "POL-01",
+      "title": "Data Governance Policy",
+      "version": "3.0",
+      "status": "approved",
+      "owner": "Chief Data Officer",
+      "approver": "Data and AI Governance Council",
+      "approved_on": "2026-01-15",
+      "review_months": 12,
+      "next_review": "2027-01-15",
+      "review_days_overdue": 44,
+      "requirements": [
+        {
+          "id": "R01",
+          "text": "Every critical data element has a named data owner and data steward.",
+          "refs": [
+            "DAMA-DMBOK: Data Governance"
+          ],
+          "controls": [
+            "C01"
+          ],
+          "effective_controls": [],
+          "exceptions": [],
+          "coverage": "no effective control"
+        },
+        {
+          "id": "R02",
+          "text": "Data-quality issues on critical data are acknowledged by the owner's team within 5 working days.",
+          "refs": [
+            "DAMA-DMBOK: Data Quality"
+          ],
+          "controls": [
+            "C02"
+          ],
+          "effective_controls": [
+            "C02"
+          ],
+          "exceptions": [],
+          "coverage": "effective control"
+        },
+        {
+          "id": "R03",
+          "text": "New data sources are registered in the data catalogue before they feed management or regulatory reporting.",
+          "refs": [
+            "DAMA-DMBOK: Metadata"
+          ],
+          "controls": [
+            "C03"
+          ],
+          "effective_controls": [],
+          "exceptions": [],
+          "coverage": "no effective control"
+        }
+      ],
+      "requirements_with_effective_control": 1,
+      "coverage_pct": 33,
+      "findings": [
+        {
+          "code": "T1",
+          "severity": "high",
+          "object": "C01",
+          "text": "control test overdue for its frequency: last tested 2026-09-22, every 3 months; key control"
+        },
+        {
+          "code": "L1",
+          "severity": "medium",
+          "object": "POL-01",
+          "text": "policy review overdue: due 2027-01-15, 44 days overdue"
+        },
+        {
+          "code": "T1",
+          "severity": "medium",
+          "object": "C03",
+          "text": "control test overdue for its frequency: last tested 2026-09-15, every 3 months"
+        },
+        {
+          "code": "T6",
+          "severity": "low",
+          "object": "C02",
+          "text": "key control effective on first-line testing only, no independent test: last tested by the first line on 2027-02-10"
+        }
+      ],
+      "rag": "red",
+      "attestation": []
+    },
+    {
+      "id": "POL-02",
+      "title": "Data Quality Standard",
+      "version": "2.1",
+      "status": "approved",
+      "owner": "Head of Data Governance",
+      "approver": "Data and AI Governance Council",
+      "approved_on": "2026-03-01",
+      "review_months": 12,
+      "next_review": "2027-03-01",
+      "review_days_overdue": 0,
+      "requirements": [
+        {
+          "id": "R04",
+          "text": "Every critical data element has data-quality rules with thresholds.",
+          "refs": [
+            "DAMA-DMBOK: Data Quality"
+          ],
+          "controls": [
+            "C04"
+          ],
+          "effective_controls": [
+            "C04"
+          ],
+          "exceptions": [],
+          "coverage": "effective control"
+        },
+        {
+          "id": "R05",
+          "text": "Risk reports reconcile to the general ledger every month.",
+          "refs": [
+            "DAMA-DMBOK: Data Quality"
+          ],
+          "controls": [
+            "C05"
+          ],
+          "effective_controls": [
+            "C05"
+          ],
+          "exceptions": [],
+          "coverage": "effective control"
+        },
+        {
+          "id": "R06",
+          "text": "Data-quality breaches above threshold are reported to the data owner every month.",
+          "refs": [
+            "DAMA-DMBOK: Data Quality"
+          ],
+          "controls": [
+            "C18"
+          ],
+          "effective_controls": [
+            "C18"
+          ],
+          "exceptions": [],
+          "coverage": "effective control"
+        }
+      ],
+      "requirements_with_effective_control": 3,
+      "coverage_pct": 100,
+      "findings": [
+        {
+          "code": "T6",
+          "severity": "low",
+          "object": "C04",
+          "text": "key control effective on first-line testing only, no independent test: last tested by the first line on 2027-02-10"
+        }
+      ],
+      "rag": "green",
+      "attestation": []
+    },
+    {
+      "id": "POL-03",
+      "title": "Records Retention Standard",
+      "version": "1.5",
+      "status": "approved",
+      "owner": "Head of Records Management",
+      "approver": "Data and AI Governance Council",
+      "approved_on": "2026-12-15",
+      "review_months": 12,
+      "next_review": "2027-12-15",
+      "review_days_overdue": 0,
+      "requirements": [
+        {
+          "id": "R07",
+          "text": "Records are kept for the period in the retention schedule, then deleted or reviewed.",
+          "refs": [
+            "GDPR Art. 5(1)(e)",
+            "DAMA-DMBOK: Document and Content Management"
+          ],
+          "controls": [
+            "C06"
+          ],
+          "effective_controls": [
+            "C06"
+          ],
+          "exceptions": [
+            "EX-05"
+          ],
+          "coverage": "effective control"
+        },
+        {
+          "id": "R08",
+          "text": "A legal hold suspends the deletion of the records it covers.",
+          "refs": [
+            "DAMA-DMBOK: Document and Content Management"
+          ],
+          "controls": [
+            "C07"
+          ],
+          "effective_controls": [
+            "C07"
+          ],
+          "exceptions": [],
+          "coverage": "effective control"
+        }
+      ],
+      "requirements_with_effective_control": 2,
+      "coverage_pct": 100,
+      "findings": [],
+      "rag": "green",
+      "attestation": []
+    },
+    {
+      "id": "POL-04",
+      "title": "AI Use Policy",
+      "version": "1.0",
+      "status": "approved",
+      "owner": "Chief Data Officer",
+      "approver": "Data and AI Governance Council",
+      "approved_on": "2026-02-01",
+      "review_months": 12,
+      "next_review": "2027-02-01",
+      "review_days_overdue": 27,
+      "requirements": [
+        {
+          "id": "R09",
+          "text": "Every AI system in use is registered in the AI inventory with an accountable owner.",
+          "refs": [
+            "ISO/IEC 42001"
+          ],
+          "controls": [
+            "C08"
+          ],
+          "effective_controls": [],
+          "exceptions": [],
+          "coverage": "no effective control"
+        },
+        {
+          "id": "R10",
+          "text": "Staff who use AI tools complete AI literacy training.",
+          "refs": [
+            "EU AI Act Art. 4"
+          ],
+          "controls": [
+            "C09"
+          ],
+          "effective_controls": [
+            "C09"
+          ],
+          "exceptions": [],
+          "coverage": "effective control"
+        },
+        {
+          "id": "R11",
+          "text": "Personal data is not entered into public generative AI tools.",
+          "refs": [
+            "GDPR Art. 5(1)(f)"
+          ],
+          "controls": [
+            "C10"
+          ],
+          "effective_controls": [],
+          "exceptions": [
+            "EX-04"
+          ],
+          "coverage": "no effective control"
+        },
+        {
+          "id": "R12",
+          "text": "A high-impact AI use has an impact assessment before go-live.",
+          "refs": [
+            "ISO/IEC 42001"
+          ],
+          "controls": [
+            "C11"
+          ],
+          "effective_controls": [],
+          "exceptions": [],
+          "coverage": "no effective control"
+        }
+      ],
+      "requirements_with_effective_control": 1,
+      "coverage_pct": 25,
+      "findings": [
+        {
+          "code": "T1",
+          "severity": "high",
+          "object": "C08",
+          "text": "control test overdue for its frequency: last tested 2026-10-14, every 3 months; key control"
+        },
+        {
+          "code": "T1",
+          "severity": "high",
+          "object": "C10",
+          "text": "control test overdue for its frequency: last tested 2026-09-10, every 3 months; key control"
+        },
+        {
+          "code": "T1",
+          "severity": "high",
+          "object": "C11",
+          "text": "control test overdue for its frequency: last tested 2026-09-25, every 3 months; key control"
+        },
+        {
+          "code": "E1",
+          "severity": "high",
+          "object": "EX-04",
+          "text": "exception expired but not closed in the register: R11, Commercial, expired 2027-01-31"
+        },
+        {
+          "code": "L1",
+          "severity": "medium",
+          "object": "POL-04",
+          "text": "policy review overdue: due 2027-02-01, 27 days overdue"
+        },
+        {
+          "code": "A1",
+          "severity": "medium",
+          "object": "POL-04",
+          "text": "attestation below target: Commercial 84.0%, target 95%"
+        },
+        {
+          "code": "A1",
+          "severity": "medium",
+          "object": "POL-04",
+          "text": "attestation below target: Operations 94.9%, target 95%"
+        }
+      ],
+      "rag": "red",
+      "attestation": [
+        {
+          "policy": "POL-04",
+          "business_unit": "Retail",
+          "period": "2026",
+          "in_scope": 1240,
+          "attested": 1182,
+          "pct": 95.3
+        },
+        {
+          "policy": "POL-04",
+          "business_unit": "Commercial",
+          "period": "2026",
+          "in_scope": 520,
+          "attested": 437,
+          "pct": 84.0
+        },
+        {
+          "policy": "POL-04",
+          "business_unit": "Operations",
+          "period": "2026",
+          "in_scope": 700,
+          "attested": 664,
+          "pct": 94.9
+        }
+      ]
+    },
+    {
+      "id": "POL-05",
+      "title": "AI Model Risk Standard",
+      "version": "0.9",
+      "status": "draft",
+      "owner": "Head of Model Risk",
+      "approver": "Data and AI Governance Council",
+      "approved_on": null,
+      "review_months": 12,
+      "next_review": null,
+      "requirements": [
+        {
+          "id": "R13",
+          "text": "AI models are independently validated before use and at least once a year.",
+          "refs": [
+            "Model risk management practice"
+          ],
+          "controls": [
+            "C12"
+          ],
+          "effective_controls": [],
+          "exceptions": [],
+          "coverage": "no effective control"
+        },
+        {
+          "id": "R14",
+          "text": "Model performance is monitored against thresholds set at validation.",
+          "refs": [
+            "ISO/IEC 42001"
+          ],
+          "controls": [
+            "C13"
+          ],
+          "effective_controls": [],
+          "exceptions": [],
+          "coverage": "no effective control"
+        }
+      ],
+      "requirements_with_effective_control": 0,
+      "coverage_pct": 0,
+      "findings": [
+        {
+          "code": "T1",
+          "severity": "high",
+          "object": "C12",
+          "text": "control test overdue for its frequency: last tested 2026-10-20, every 3 months; key control"
+        },
+        {
+          "code": "L2",
+          "severity": "medium",
+          "object": "POL-05",
+          "text": "policy still in draft while its requirements are tested as if in force: version 0.9"
+        },
+        {
+          "code": "K2",
+          "severity": "medium",
+          "object": "C13",
+          "text": "control has no owner"
+        }
+      ],
+      "rag": "red",
+      "attestation": []
+    },
+    {
+      "id": "POL-06",
+      "title": "Data Classification and Access Standard",
+      "version": "2.0",
+      "status": "approved",
+      "owner": "Chief Information Security Officer",
+      "approver": "Data and AI Governance Council",
+      "approved_on": "2026-05-01",
+      "review_months": 12,
+      "next_review": "2027-05-01",
+      "review_days_overdue": 0,
+      "requirements": [
+        {
+          "id": "R15",
+          "text": "Data is classified when it is created.",
+          "refs": [
+            "DAMA-DMBOK: Data Security"
+          ],
+          "controls": [
+            "C14"
+          ],
+          "effective_controls": [],
+          "exceptions": [],
+          "coverage": "no effective control"
+        },
+        {
+          "id": "R16",
+          "text": "Access to restricted data is recertified every quarter.",
+          "refs": [
+            "GDPR Art. 32",
+            "DAMA-DMBOK: Data Security"
+          ],
+          "controls": [
+            "C15"
+          ],
+          "effective_controls": [
+            "C15"
+          ],
+          "exceptions": [
+            "EX-02",
+            "EX-03"
+          ],
+          "coverage": "effective control"
+        },
+        {
+          "id": "R17",
+          "text": "Restricted data is not sent outside the group without approval.",
+          "refs": [
+            "GDPR Art. 32"
+          ],
+          "controls": [
+            "C16"
+          ],
+          "effective_controls": [
+            "C16"
+          ],
+          "exceptions": [],
+          "coverage": "effective control"
+        }
+      ],
+      "requirements_with_effective_control": 2,
+      "coverage_pct": 67,
+      "findings": [
+        {
+          "code": "E1",
+          "severity": "high",
+          "object": "EX-03",
+          "text": "exception expired but not closed in the register: R16, Retail, expired 2026-12-20"
+        },
+        {
+          "code": "T1",
+          "severity": "medium",
+          "object": "C14",
+          "text": "control test overdue for its frequency: last tested 2026-09-18, every 3 months"
+        },
+        {
+          "code": "E2",
+          "severity": "medium",
+          "object": "EX-02",
+          "text": "exception has no compensating control: R16, Operations"
+        },
+        {
+          "code": "T6",
+          "severity": "low",
+          "object": "C16",
+          "text": "key control effective on first-line testing only, no independent test: last tested by the first line on 2027-02-10"
+        }
+      ],
+      "rag": "red",
+      "attestation": [
+        {
+          "policy": "POL-06",
+          "business_unit": "Retail",
+          "period": "2026",
+          "in_scope": 1240,
+          "attested": 1217,
+          "pct": 98.1
+        },
+        {
+          "policy": "POL-06",
+          "business_unit": "Commercial",
+          "period": "2026",
+          "in_scope": 520,
+          "attested": 503,
+          "pct": 96.7
+        },
+        {
+          "policy": "POL-06",
+          "business_unit": "Operations",
+          "period": "2026",
+          "in_scope": 700,
+          "attested": 686,
+          "pct": 98.0
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "C01",
+      "title": "Quarterly ownership review of the critical data element register",
+      "owner": "Data Governance Office",
+      "type": "detective",
+      "automated": false,
+      "key": true,
+      "frequency_months": 3,
+      "requirements": [
+        "R01"
+      ],
+      "tests": 2,
+      "last_test": "2026-09-22",
+      "last_result": "pass",
+      "next_test_due": "2027-01-22",
+      "status": "overdue",
+      "findings": [
+        {
+          "code": "T1",
+          "severity": "high",
+          "object": "C01",
+          "text": "control test overdue for its frequency: last tested 2026-09-22, every 3 months; key control"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Monitoring of the issue acknowledgement SLA",
+      "owner": "Data Governance Office",
+      "type": "detective",
+      "automated": true,
+      "key": true,
+      "frequency_months": 1,
+      "requirements": [
+        "R02"
+      ],
+      "tests": 4,
+      "last_test": "2027-02-10",
+      "last_result": "pass",
+      "next_test_due": "2027-04-10",
+      "status": "effective",
+      "independently_tested": false,
+      "findings": [
+        {
+          "code": "T6",
+          "severity": "low",
+          "object": "C02",
+          "text": "key control effective on first-line testing only, no independent test: last tested by the first line on 2027-02-10"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Catalogue registration gate in the data platform",
+      "owner": "Head of Data Platform",
+      "type": "preventive",
+      "automated": true,
+      "key": false,
+      "frequency_months": 3,
+      "requirements": [
+        "R03"
+      ],
+      "tests": 1,
+      "last_test": "2026-09-15",
+      "last_result": "pass",
+      "next_test_due": "2027-01-15",
+      "status": "overdue",
+      "findings": [
+        {
+          "code": "T1",
+          "severity": "medium",
+          "object": "C03",
+          "text": "control test overdue for its frequency: last tested 2026-09-15, every 3 months"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "Coverage check of data-quality rules on critical data elements",
+      "owner": "Head of Data Governance",
+      "type": "detective",
+      "automated": true,
+      "key": true,
+      "frequency_months": 1,
+      "requirements": [
+        "R04"
+      ],
+      "tests": 3,
+      "last_test": "2027-02-10",
+      "last_result": "pass",
+      "next_test_due": "2027-04-10",
+      "status": "effective",
+      "independently_tested": false,
+      "findings": [
+        {
+          "code": "T6",
+          "severity": "low",
+          "object": "C04",
+          "text": "key control effective on first-line testing only, no independent test: last tested by the first line on 2027-02-10"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Monthly reconciliation of risk reports to the general ledger",
+      "owner": "Head of Finance Reporting",
+      "type": "detective",
+      "automated": false,
+      "key": true,
+      "frequency_months": 1,
+      "requirements": [
+        "R05"
+      ],
+      "tests": 5,
+      "last_test": "2027-01-31",
+      "last_result": "pass",
+      "next_test_due": "2027-03-31",
+      "status": "effective",
+      "independently_tested": true,
+      "findings": []
+    },
+    {
+      "id": "C06",
+      "title": "Quarterly sweep of records past their retention period",
+      "owner": "Head of Records Management",
+      "type": "detective",
+      "automated": false,
+      "key": false,
+      "frequency_months": 3,
+      "requirements": [
+        "R07"
+      ],
+      "tests": 2,
+      "last_test": "2027-01-20",
+      "last_result": "pass",
+      "next_test_due": "2027-05-20",
+      "status": "effective",
+      "independently_tested": false,
+      "findings": []
+    },
+    {
+      "id": "C07",
+      "title": "Legal-hold flag blocks deletion",
+      "owner": "Head of Records Management",
+      "type": "preventive",
+      "automated": true,
+      "key": false,
+      "frequency_months": 12,
+      "requirements": [
+        "R08"
+      ],
+      "tests": 1,
+      "last_test": "2026-02-10",
+      "last_result": "pass",
+      "next_test_due": "2027-03-10",
+      "status": "effective",
+      "independently_tested": true,
+      "findings": []
+    },
+    {
+      "id": "C08",
+      "title": "Reconciliation of the AI inventory with procurement and expense data",
+      "owner": "AI Governance Lead",
+      "type": "detective",
+      "automated": false,
+      "key": true,
+      "frequency_months": 3,
+      "requirements": [
+        "R09"
+      ],
+      "tests": 2,
+      "last_test": "2026-10-14",
+      "last_result": "pass",
+      "next_test_due": "2027-02-14",
+      "status": "overdue",
+      "findings": [
+        {
+          "code": "T1",
+          "severity": "high",
+          "object": "C08",
+          "text": "control test overdue for its frequency: last tested 2026-10-14, every 3 months; key control"
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "Tracking of AI literacy training completion",
+      "owner": "Head of Learning",
+      "type": "detective",
+      "automated": true,
+      "key": false,
+      "frequency_months": 1,
+      "requirements": [
+        "R10"
+      ],
+      "tests": 2,
+      "last_test": "2027-02-10",
+      "last_result": "pass",
+      "next_test_due": "2027-04-10",
+      "status": "effective",
+      "independently_tested": false,
+      "findings": []
+    },
+    {
+      "id": "C10",
+      "title": "Web gateway blocks unapproved generative AI sites",
+      "owner": "Chief Information Security Officer",
+      "type": "preventive",
+      "automated": true,
+      "key": true,
+      "frequency_months": 3,
+      "requirements": [
+        "R11"
+      ],
+      "tests": 1,
+      "last_test": "2026-09-10",
+      "last_result": "pass",
+      "next_test_due": "2027-01-10",
+      "status": "overdue",
+      "findings": [
+        {
+          "code": "T1",
+          "severity": "high",
+          "object": "C10",
+          "text": "control test overdue for its frequency: last tested 2026-09-10, every 3 months; key control"
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "title": "AI impact assessment gate at the change board",
+      "owner": "AI Governance Lead",
+      "type": "preventive",
+      "automated": false,
+      "key": true,
+      "frequency_months": 3,
+      "requirements": [
+        "R12"
+      ],
+      "tests": 1,
+      "last_test": "2026-09-25",
+      "last_result": "pass",
+      "next_test_due": "2027-01-25",
+      "status": "overdue",
+      "findings": [
+        {
+          "code": "T1",
+          "severity": "high",
+          "object": "C11",
+          "text": "control test overdue for its frequency: last tested 2026-09-25, every 3 months; key control"
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "title": "Independent validation schedule for AI models",
+      "owner": "Head of Model Risk",
+      "type": "detective",
+      "automated": false,
+      "key": true,
+      "frequency_months": 3,
+      "requirements": [
+        "R13"
+      ],
+      "tests": 1,
+      "last_test": "2026-10-20",
+      "last_result": "pass",
+      "next_test_due": "2027-02-20",
+      "status": "overdue",
+      "findings": [
+        {
+          "code": "T1",
+          "severity": "high",
+          "object": "C12",
+          "text": "control test overdue for its frequency: last tested 2026-10-20, every 3 months; key control"
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "title": "Model performance monitoring against thresholds",
+      "owner": null,
+      "type": "detective",
+      "automated": true,
+      "key": false,
+      "frequency_months": 1,
+      "requirements": [
+        "R14"
+      ],
+      "tests": 2,
+      "last_test": "2027-02-10",
+      "last_result": "pass",
+      "next_test_due": "2027-04-10",
+      "status": "effective",
+      "independently_tested": false,
+      "findings": [
+        {
+          "code": "K2",
+          "severity": "medium",
+          "object": "C13",
+          "text": "control has no owner"
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "title": "Default classification label on new documents",
+      "owner": "Chief Information Security Officer",
+      "type": "preventive",
+      "automated": true,
+      "key": false,
+      "frequency_months": 3,
+      "requirements": [
+        "R15"
+      ],
+      "tests": 1,
+      "last_test": "2026-09-18",
+      "last_result": "pass",
+      "next_test_due": "2027-01-18",
+      "status": "overdue",
+      "findings": [
+        {
+          "code": "T1",
+          "severity": "medium",
+          "object": "C14",
+          "text": "control test overdue for its frequency: last tested 2026-09-18, every 3 months"
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "title": "Quarterly recertification of access to restricted data",
+      "owner": "Head of Identity and Access Management",
+      "type": "detective",
+      "automated": false,
+      "key": true,
+      "frequency_months": 3,
+      "requirements": [
+        "R16"
+      ],
+      "tests": 3,
+      "last_test": "2026-12-20",
+      "last_result": "pass",
+      "next_test_due": "2027-04-20",
+      "status": "effective",
+      "independently_tested": true,
+      "findings": []
+    },
+    {
+      "id": "C16",
+      "title": "Data-loss prevention rule on outbound email",
+      "owner": "Chief Information Security Officer",
+      "type": "preventive",
+      "automated": true,
+      "key": true,
+      "frequency_months": 1,
+      "requirements": [
+        "R17"
+      ],
+      "tests": 3,
+      "last_test": "2027-02-10",
+      "last_result": "pass",
+      "next_test_due": "2027-04-10",
+      "status": "effective",
+      "independently_tested": false,
+      "findings": [
+        {
+          "code": "T6",
+          "severity": "low",
+          "object": "C16",
+          "text": "key control effective on first-line testing only, no independent test: last tested by the first line on 2027-02-10"
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "title": "Annual review of data-sharing agreements",
+      "owner": "Head of Procurement",
+      "type": "detective",
+      "automated": false,
+      "key": false,
+      "frequency_months": 12,
+      "requirements": [],
+      "tests": 0,
+      "last_test": null,
+      "last_result": null,
+      "next_test_due": null,
+      "status": "not tested",
+      "findings": [
+        {
+          "code": "K3",
+          "severity": "low",
+          "object": "C17",
+          "text": "control is not mapped to any requirement"
+        },
+        {
+          "code": "T2",
+          "severity": "medium",
+          "object": "C17",
+          "text": "control never tested"
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "title": "Monthly data-quality breach report to data owners",
+      "owner": "Head of Data Governance",
+      "type": "detective",
+      "automated": true,
+      "key": false,
+      "frequency_months": 1,
+      "requirements": [
+        "R06"
+      ],
+      "tests": 1,
+      "last_test": "2027-02-15",
+      "last_result": "pass",
+      "next_test_due": "2027-04-15",
+      "status": "effective",
+      "independently_tested": false,
+      "findings": []
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "EX-01",
+      "requirement": "R16",
+      "business_unit": "Commercial",
+      "reason": "Legacy CRM cannot export its access lists",
+      "compensating_control": "Manual review by IT security twice a year",
+      "approved_by": "Chief Information Security Officer",
+      "approved_on": "2026-01-15",
+      "expires_on": "2026-07-31",
+      "status": "closed",
+      "state": "closed",
+      "days_to_expiry": -212,
+      "policy": "POL-06"
+    },
+    {
+      "id": "EX-02",
+      "requirement": "R16",
+      "business_unit": "Operations",
+      "reason": "Mainframe access groups are not in the identity platform",
+      "compensating_control": null,
+      "approved_by": "Chief Information Security Officer",
+      "approved_on": "2026-04-01",
+      "expires_on": "2027-03-31",
+      "status": "active",
+      "state": "active",
+      "days_to_expiry": 31,
+      "policy": "POL-06"
+    },
+    {
+      "id": "EX-03",
+      "requirement": "R16",
+      "business_unit": "Retail",
+      "reason": "Outsourced call-centre platform manages its own access",
+      "compensating_control": "Contractual access attestation from the supplier each quarter",
+      "approved_by": "Chief Information Security Officer",
+      "approved_on": "2026-06-20",
+      "expires_on": "2026-12-20",
+      "status": "active",
+      "state": "expired, not closed",
+      "days_to_expiry": -70,
+      "policy": "POL-06"
+    },
+    {
+      "id": "EX-04",
+      "requirement": "R11",
+      "business_unit": "Commercial",
+      "reason": "Pilot of a public translation tool for broker documents",
+      "compensating_control": "Only anonymised text may be translated",
+      "approved_by": "Chief Data Officer",
+      "approved_on": "2026-09-01",
+      "expires_on": "2027-01-31",
+      "status": "active",
+      "state": "expired, not closed",
+      "days_to_expiry": -28,
+      "policy": "POL-04"
+    },
+    {
+      "id": "EX-05",
+      "requirement": "R07",
+      "business_unit": "Operations",
+      "reason": "Archive migration in progress",
+      "compensating_control": "Deletion queue held and logged",
+      "approved_by": "Head of Records Management",
+      "approved_on": "2026-05-01",
+      "expires_on": "2027-06-30",
+      "status": "active",
+      "state": "active",
+      "days_to_expiry": 122,
+      "policy": "POL-03"
+    }
+  ],
+  "attestations": [
+    {
+      "policy": "POL-04",
+      "business_unit": "Retail",
+      "period": "2026",
+      "in_scope": 1240,
+      "attested": 1182,
+      "pct": 95.3
+    },
+    {
+      "policy": "POL-04",
+      "business_unit": "Commercial",
+      "period": "2026",
+      "in_scope": 520,
+      "attested": 437,
+      "pct": 84.0
+    },
+    {
+      "policy": "POL-04",
+      "business_unit": "Operations",
+      "period": "2026",
+      "in_scope": 700,
+      "attested": 664,
+      "pct": 94.9
+    },
+    {
+      "policy": "POL-06",
+      "business_unit": "Retail",
+      "period": "2026",
+      "in_scope": 1240,
+      "attested": 1217,
+      "pct": 98.1
+    },
+    {
+      "policy": "POL-06",
+      "business_unit": "Commercial",
+      "period": "2026",
+      "in_scope": 520,
+      "attested": 503,
+      "pct": 96.7
+    },
+    {
+      "policy": "POL-06",
+      "business_unit": "Operations",
+      "period": "2026",
+      "in_scope": 700,
+      "attested": 686,
+      "pct": 98.0
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-01",
+      "control": "C05",
+      "raised_on": "2026-10-05",
+      "due_on": "2026-11-15",
+      "owner": "Head of Finance Reporting",
+      "status": "closed",
+      "closed_on": "2027-01-31",
+      "overdue": false,
+      "days_overdue": 0
+    },
+    {
+      "id": "ISS-02",
+      "control": "C02",
+      "raised_on": "2026-06-10",
+      "due_on": "2026-08-31",
+      "owner": "Data Governance Office",
+      "status": "closed",
+      "closed_on": "2026-08-20",
+      "overdue": false,
+      "days_overdue": 0
+    }
+  ],
+  "framework_findings": [
+    {
+      "code": "K3",
+      "severity": "low",
+      "object": "C17",
+      "text": "control is not mapped to any requirement"
+    },
+    {
+      "code": "T2",
+      "severity": "medium",
+      "object": "C17",
+      "text": "control never tested"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# SAMPLE DATA - invented to show the log format. Not from any real deployment.
+month,policies_past_review,key_controls_effective_pct,unhandled_failures,expired_exceptions_in_use,lowest_attestation_pct,papers_drafted,check_paper_failures,decisions_carried_over,notes
+2026-10,1,90,1,1,82.1,1,1,0,a draft called C15 effective after its failed test; added to the regression set as an adversarial paper
+2026-11,1,80,1,1,84.0,1,0,1,POL-03 review decision carried over from October
