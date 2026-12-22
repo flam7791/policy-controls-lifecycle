@@ -86,6 +86,8 @@ The paper agent is a Claude skill in [`agent/policy-review/`](agent/policy-revie
 
 ## Running it in production
 
+Intended use, failure modes and human oversight are in the [system card](SYSTEM_CARD.md).
+
 Designed for production; operated as a prototype. [OPERATIONS.md](OPERATIONS.md) sets out the sample operating model:
 - a monthly run before the council, from the GRC tool's exports;
 - a release gate where the second line signs off threshold changes;
