@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0 - 2026-12-23
+
+- **Added:** a [demo page](https://flam7791.github.io/policy-controls-lifecycle/) that runs this repository's own code in the browser. CI tries every option of every control.
+- **Added:** `examples/northwind`, this tool's chapter in a [story shared by six tools](https://github.com/flam7791/governed-ai-platform/tree/main/northwind), each using what the others produced.
+- **Changed inside, same results:** the longest functions are split into named steps. Old and new code gave the same report on 6,000 varied frameworks, and the same verdict on 2,648 papers. CI now checks style, types and a complexity limit.
+- README: the same short opening as every other project here: the problem, a picture, the result.
+
 ## v0.1.1 - 2026-12-22
 
 No behaviour change.

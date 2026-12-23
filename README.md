@@ -2,19 +2,19 @@
 
 [![checks](https://github.com/flam7791/policy-controls-lifecycle/actions/workflows/checks.yml/badge.svg)](https://github.com/flam7791/policy-controls-lifecycle/actions/workflows/checks.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
-**A data and AI governance framework that runs on evidence. Each policy and its review cycle, each requirement and the controls behind it, each control's test results, every exception with its expiry, and attestation by business unit, all checked in one run. The governance council gets its decisions with their options, and an agent drafts the council paper without ever calling anything "compliant".**
+**Which AI and data rules really hold, and which only exist on paper.**
+
+**[Try it in your browser](https://flam7791.github.io/policy-controls-lifecycle/)**, nothing to install. Chapter 6 of 6 of the [Northwind story](https://github.com/flam7791/governed-ai-platform/tree/main/northwind): one fictional group, eight AI uses, six tools.
+
+**The problem.** Organisations write policies, map them to controls and report that everything is covered. Few check whether each control was tested, passed, and has someone fixing it when it did not.
+
+[![The demo page: three of eight controls work, with the decisions for the council](docs/img/demo.png)](https://flam7791.github.io/policy-controls-lifecycle/)
+
+**The result.** Every rule is traced to a control and every control to its last test. In the example, five of eight controls fail, because each test reads what other tools found. The council gets its decisions with their options.
 
 > **Resumen en español.** Un marco de gobierno del dato y de la IA que funciona con evidencias. Revisa en una sola ejecución el ciclo de vida de cada política, qué requisitos tienen un control eficaz según el registro de pruebas, los controles clave que fallan o no se prueban de forma independiente, las excepciones caducadas que siguen abiertas o que se acumulan sobre un mismo requisito, y la atestación por unidad de negocio. Propone al comité de gobierno sus decisiones con las opciones, y un agente de Claude redacta el documento del comité sin afirmar nunca que algo «cumple».
 
-![Policy status and decisions for the governance council, sample data](docs/img/example-output.png)
-
-*Rendered from the committed example output, synthetic data; see the [full control-status report](reports/example/control-status.md).*
-
-## The problem
-
-Policies are approved and then drift. The review date passes and nobody notices. A requirement is approved but never gets a control. A key reconciliation fails twice and no issue is raised. An exception expires in July and is still open in the register in November. One business unit's attestation stalls at 84%. The status lives in four trackers, so the council discusses anecdotes, and papers say "compliant" with nothing behind them, which is the first thing internal audit finds. This MVP puts the policy library, the control library, the test log, the exceptions and the attestations in one run and reports what the evidence shows.
-
-> Independent portfolio project. Northwind Group is fictional and every data row is synthetic. Reference mappings (DAMA-DMBOK, GDPR, EU AI Act, ISO/IEC 42001, model risk management practice) are labels to help a reader find the source, not an assessment against them, and some are deliberately broad.
+> Independent project. Every organisation in it is fictional and all data is synthetic.
 
 ## What it does
 
@@ -44,6 +44,8 @@ flowchart LR
 7. **The paper.** The `policy-review` agent skill drafts it from `facts.json`. Control statuses and exception states appear exactly as the file gives them, and every exception carries its expiry date. It uses no compliance wording, recommends nothing and never sends anything.
 
 ## Example (synthetic data)
+
+![Policies, controls and council decisions for the sample group](docs/img/example-output.png)
 
 Northwind Group, an insurer with three business units, has six policies, 17 requirements and 17 controls, as of 2026-11-30 ([control-status report](reports/example/control-status.md), [example council paper](reports/example/paper.md)):
 
@@ -112,6 +114,4 @@ More in [docs/design-decisions.md](docs/design-decisions.md).
 
 ## Author
 
-Built by Flavio ([@flam7791](https://github.com/flam7791)), who has spent more than ten years in data management, data governance and AI governance: DAMA frameworks, data ownership and MDM in consulting, then information and AI governance in an international organisation. A Certified Data Management Professional (CDMP) and Six Sigma Black Belt.
-
-MIT licence.
+Built by Flavio ([@flam7791](https://github.com/flam7791)). MIT licence.

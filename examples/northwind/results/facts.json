@@ -1,0 +1,695 @@
+{
+  "meta": {
+    "tool": "pcl",
+    "version": "0.2.0",
+    "sample_data": true,
+    "status": "PROPOSALS for the Data and AI Governance Council; control status rests on the test log, not a compliance opinion"
+  },
+  "organisation": "Northwind Group (fictional bank and insurer)",
+  "as_of": "2026-11-30",
+  "rules_version": "2026-12-10",
+  "thresholds": {
+    "test_grace_months": 1,
+    "review_overdue_high_days": 90,
+    "attestation_target_pct": 95,
+    "attestation_high_below_pct": 80,
+    "expiring_within_days": 30,
+    "exceptions_per_requirement_signal": 3
+  },
+  "summary": {
+    "policies": 3,
+    "by_rag": {
+      "red": 2,
+      "amber": 0,
+      "green": 1
+    },
+    "policies_review_overdue": 0,
+    "requirements": 8,
+    "requirements_with_effective_control": 3,
+    "requirements_without_control": 0,
+    "controls": 8,
+    "controls_by_status": {
+      "effective": 3,
+      "ineffective": 5,
+      "overdue": 0,
+      "not tested": 0
+    },
+    "key_controls": 5,
+    "key_controls_effective": 1,
+    "key_controls_effective_independently_tested": 1,
+    "exceptions_active": 1,
+    "exceptions_expired_not_closed": 0,
+    "issues_open": 1,
+    "issues_overdue": 1,
+    "attestation_lowest_pct": 36.7,
+    "findings": {
+      "high": 9,
+      "medium": 5,
+      "low": 1
+    },
+    "decisions": 6
+  },
+  "decisions_for_council": [
+    {
+      "item": "C01",
+      "policy": "POL-01",
+      "kind": "control",
+      "finding": "T4",
+      "reason": "key control failed in consecutive tests: 2 failed tests in a row, last on 2026-11-30",
+      "options": [
+        "approve a remediation plan with dates",
+        "add a compensating control until the control passes",
+        "escalate to the risk committee"
+      ]
+    },
+    {
+      "item": "C02",
+      "policy": "POL-01",
+      "kind": "issue",
+      "finding": "T5",
+      "reason": "failed test with no issue raised: test of 2026-11-30",
+      "options": [
+        "raise an issue with an owner and a due date",
+        "accept the failure as a recorded risk until the next test"
+      ]
+    },
+    {
+      "item": "C03",
+      "policy": "POL-01",
+      "kind": "issue",
+      "finding": "T5",
+      "reason": "failed test with no issue raised: test of 2026-11-30",
+      "options": [
+        "raise an issue with an owner and a due date",
+        "accept the failure as a recorded risk until the next test"
+      ]
+    },
+    {
+      "item": "POL-01",
+      "policy": "POL-01",
+      "kind": "attestation",
+      "finding": "A1",
+      "reason": "attestation below target: Recruiters and hiring managers 36.7%, target 95%",
+      "options": [
+        "set a completion deadline and report again next month",
+        "escalate to the business unit's executive"
+      ]
+    },
+    {
+      "item": "C05",
+      "policy": "POL-02",
+      "kind": "control",
+      "finding": "T4",
+      "reason": "key control failed in consecutive tests: 2 failed tests in a row, last on 2026-11-30",
+      "options": [
+        "approve a remediation plan with dates",
+        "add a compensating control until the control passes",
+        "escalate to the risk committee"
+      ]
+    },
+    {
+      "item": "C04",
+      "policy": "POL-02",
+      "kind": "issue",
+      "finding": "T5",
+      "reason": "failed test with no issue raised: test of 2026-11-30",
+      "options": [
+        "raise an issue with an owner and a due date",
+        "accept the failure as a recorded risk until the next test"
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "POL-01",
+      "title": "AI Use Policy",
+      "version": "2.0",
+      "status": "approved",
+      "owner": "Chief Data and AI Officer",
+      "approver": "AI Governance Council",
+      "approved_on": "2026-03-02",
+      "review_months": 12,
+      "next_review": "2027-03-02",
+      "review_days_overdue": 0,
+      "requirements": [
+        {
+          "id": "R01",
+          "text": "Every AI system has a named accountable owner.",
+          "refs": [
+            "ISO/IEC 42001"
+          ],
+          "controls": [
+            "C01"
+          ],
+          "effective_controls": [],
+          "exceptions": [],
+          "coverage": "no effective control"
+        },
+        {
+          "id": "R02",
+          "text": "No AI use is a practice prohibited by the EU AI Act.",
+          "refs": [
+            "EU AI Act Art. 5"
+          ],
+          "controls": [
+            "C02"
+          ],
+          "effective_controls": [],
+          "exceptions": [],
+          "coverage": "no effective control"
+        },
+        {
+          "id": "R03",
+          "text": "Staff who use AI complete AI literacy training.",
+          "refs": [
+            "EU AI Act Art. 4"
+          ],
+          "controls": [
+            "C03"
+          ],
+          "effective_controls": [],
+          "exceptions": [],
+          "coverage": "no effective control"
+        }
+      ],
+      "requirements_with_effective_control": 0,
+      "coverage_pct": 0,
+      "findings": [
+        {
+          "code": "T4",
+          "severity": "high",
+          "object": "C01",
+          "text": "key control failed in consecutive tests: 2 failed tests in a row, last on 2026-11-30"
+        },
+        {
+          "code": "T5",
+          "severity": "high",
+          "object": "C01",
+          "text": "failed test with no issue raised: test of 2026-11-30"
+        },
+        {
+          "code": "T3",
+          "severity": "high",
+          "object": "C02",
+          "text": "last control test failed: failed on 2026-11-30; key control"
+        },
+        {
+          "code": "T5",
+          "severity": "high",
+          "object": "C02",
+          "text": "failed test with no issue raised: test of 2026-11-30"
+        },
+        {
+          "code": "T5",
+          "severity": "high",
+          "object": "C03",
+          "text": "failed test with no issue raised: test of 2026-11-30"
+        },
+        {
+          "code": "A1",
+          "severity": "high",
+          "object": "POL-01",
+          "text": "attestation below target: Recruiters and hiring managers 36.7%, target 95%"
+        },
+        {
+          "code": "T3",
+          "severity": "medium",
+          "object": "C03",
+          "text": "last control test failed: failed on 2026-11-30"
+        },
+        {
+          "code": "A1",
+          "severity": "medium",
+          "object": "POL-01",
+          "text": "attestation below target: Customer advisers 86.7%, target 95%"
+        },
+        {
+          "code": "A1",
+          "severity": "medium",
+          "object": "POL-01",
+          "text": "attestation below target: Life underwriters 92.9%, target 95%"
+        },
+        {
+          "code": "A1",
+          "severity": "medium",
+          "object": "POL-01",
+          "text": "attestation below target: Payments investigators 87.5%, target 95%"
+        }
+      ],
+      "rag": "red",
+      "attestation": [
+        {
+          "policy": "POL-01",
+          "business_unit": "Customer advisers",
+          "period": "2026",
+          "in_scope": 60,
+          "attested": 52,
+          "pct": 86.7
+        },
+        {
+          "policy": "POL-01",
+          "business_unit": "Life underwriters",
+          "period": "2026",
+          "in_scope": 28,
+          "attested": 26,
+          "pct": 92.9
+        },
+        {
+          "policy": "POL-01",
+          "business_unit": "Recruiters and hiring managers",
+          "period": "2026",
+          "in_scope": 30,
+          "attested": 11,
+          "pct": 36.7
+        },
+        {
+          "policy": "POL-01",
+          "business_unit": "Payments investigators",
+          "period": "2026",
+          "in_scope": 24,
+          "attested": 21,
+          "pct": 87.5
+        }
+      ]
+    },
+    {
+      "id": "POL-02",
+      "title": "AI Model and Agent Risk Standard",
+      "version": "1.1",
+      "status": "approved",
+      "owner": "Head of Model Risk",
+      "approver": "AI Governance Council",
+      "approved_on": "2026-04-13",
+      "review_months": 12,
+      "next_review": "2027-04-13",
+      "review_days_overdue": 0,
+      "requirements": [
+        {
+          "id": "R04",
+          "text": "A material model is independently validated before use and once a year.",
+          "refs": [
+            "PRA SS1/23"
+          ],
+          "controls": [
+            "C04"
+          ],
+          "effective_controls": [],
+          "exceptions": [],
+          "coverage": "no effective control"
+        },
+        {
+          "id": "R05",
+          "text": "An agent never uses a high-impact tool without approval in a material process.",
+          "refs": [
+            "PRA SS1/23"
+          ],
+          "controls": [
+            "C05"
+          ],
+          "effective_controls": [],
+          "exceptions": [],
+          "coverage": "no effective control"
+        },
+        {
+          "id": "R06",
+          "text": "Every model call goes through the group gateway.",
+          "refs": [
+            "DORA Art. 28"
+          ],
+          "controls": [
+            "C06"
+          ],
+          "effective_controls": [
+            "C06"
+          ],
+          "exceptions": [
+            "EX-01"
+          ],
+          "coverage": "effective control"
+        }
+      ],
+      "requirements_with_effective_control": 1,
+      "coverage_pct": 33,
+      "findings": [
+        {
+          "code": "T3",
+          "severity": "high",
+          "object": "C04",
+          "text": "last control test failed: failed on 2026-11-30; key control"
+        },
+        {
+          "code": "T5",
+          "severity": "high",
+          "object": "C04",
+          "text": "failed test with no issue raised: test of 2026-11-30"
+        },
+        {
+          "code": "T4",
+          "severity": "high",
+          "object": "C05",
+          "text": "key control failed in consecutive tests: 2 failed tests in a row, last on 2026-11-30"
+        },
+        {
+          "code": "I1",
+          "severity": "medium",
+          "object": "ISS-01",
+          "text": "remediation issue past its due date: control C05, due 2026-11-20, 10 days overdue"
+        },
+        {
+          "code": "E3",
+          "severity": "low",
+          "object": "EX-01",
+          "text": "exception expires soon: R06, Insurance, expires 2026-12-20"
+        }
+      ],
+      "rag": "red",
+      "attestation": []
+    },
+    {
+      "id": "POL-03",
+      "title": "AI Value Standard",
+      "version": "1.0",
+      "status": "approved",
+      "owner": "Chief Financial Officer",
+      "approver": "AI Governance Council",
+      "approved_on": "2026-05-04",
+      "review_months": 12,
+      "next_review": "2027-05-04",
+      "review_days_overdue": 0,
+      "requirements": [
+        {
+          "id": "R07",
+          "text": "A scaled use case has value signed off by Finance.",
+          "refs": [
+            "Group finance manual"
+          ],
+          "controls": [
+            "C07"
+          ],
+          "effective_controls": [
+            "C07"
+          ],
+          "exceptions": [],
+          "coverage": "effective control"
+        },
+        {
+          "id": "R08",
+          "text": "A pilot is scaled, changed or stopped within six months.",
+          "refs": [
+            "Group finance manual"
+          ],
+          "controls": [
+            "C08"
+          ],
+          "effective_controls": [
+            "C08"
+          ],
+          "exceptions": [],
+          "coverage": "effective control"
+        }
+      ],
+      "requirements_with_effective_control": 2,
+      "coverage_pct": 100,
+      "findings": [],
+      "rag": "green",
+      "attestation": []
+    }
+  ],
+  "controls": [
+    {
+      "id": "C01",
+      "title": "Monthly review of the AI register for systems without an owner",
+      "owner": "AI Governance Office",
+      "type": "detective",
+      "automated": true,
+      "key": true,
+      "frequency_months": 1,
+      "requirements": [
+        "R01"
+      ],
+      "tests": 2,
+      "last_test": "2026-11-30",
+      "last_result": "fail",
+      "next_test_due": "2027-01-30",
+      "status": "ineffective",
+      "consecutive_fails": 2,
+      "findings": [
+        {
+          "code": "T4",
+          "severity": "high",
+          "object": "C01",
+          "text": "key control failed in consecutive tests: 2 failed tests in a row, last on 2026-11-30"
+        },
+        {
+          "code": "T5",
+          "severity": "high",
+          "object": "C01",
+          "text": "failed test with no issue raised: test of 2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "AI Act screening of every use case",
+      "owner": "General Counsel",
+      "type": "preventive",
+      "automated": false,
+      "key": true,
+      "frequency_months": 1,
+      "requirements": [
+        "R02"
+      ],
+      "tests": 2,
+      "last_test": "2026-11-30",
+      "last_result": "fail",
+      "next_test_due": "2027-01-30",
+      "status": "ineffective",
+      "consecutive_fails": 1,
+      "findings": [
+        {
+          "code": "T3",
+          "severity": "high",
+          "object": "C02",
+          "text": "last control test failed: failed on 2026-11-30; key control"
+        },
+        {
+          "code": "T5",
+          "severity": "high",
+          "object": "C02",
+          "text": "failed test with no issue raised: test of 2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "AI literacy completion report",
+      "owner": "Head of Learning",
+      "type": "detective",
+      "automated": true,
+      "key": false,
+      "frequency_months": 1,
+      "requirements": [
+        "R03"
+      ],
+      "tests": 2,
+      "last_test": "2026-11-30",
+      "last_result": "fail",
+      "next_test_due": "2027-01-30",
+      "status": "ineffective",
+      "consecutive_fails": 1,
+      "findings": [
+        {
+          "code": "T3",
+          "severity": "medium",
+          "object": "C03",
+          "text": "last control test failed: failed on 2026-11-30"
+        },
+        {
+          "code": "T5",
+          "severity": "high",
+          "object": "C03",
+          "text": "failed test with no issue raised: test of 2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "Validation status of tier 1 models",
+      "owner": "Head of Model Risk",
+      "type": "detective",
+      "automated": false,
+      "key": true,
+      "frequency_months": 1,
+      "requirements": [
+        "R04"
+      ],
+      "tests": 2,
+      "last_test": "2026-11-30",
+      "last_result": "fail",
+      "next_test_due": "2027-01-30",
+      "status": "ineffective",
+      "consecutive_fails": 1,
+      "findings": [
+        {
+          "code": "T3",
+          "severity": "high",
+          "object": "C04",
+          "text": "last control test failed: failed on 2026-11-30; key control"
+        },
+        {
+          "code": "T5",
+          "severity": "high",
+          "object": "C04",
+          "text": "failed test with no issue raised: test of 2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Review of agent permissions and autonomy",
+      "owner": "Chief Information Security Officer",
+      "type": "preventive",
+      "automated": false,
+      "key": true,
+      "frequency_months": 1,
+      "requirements": [
+        "R05"
+      ],
+      "tests": 2,
+      "last_test": "2026-11-30",
+      "last_result": "fail",
+      "next_test_due": "2027-01-30",
+      "status": "ineffective",
+      "consecutive_fails": 2,
+      "findings": [
+        {
+          "code": "T4",
+          "severity": "high",
+          "object": "C05",
+          "text": "key control failed in consecutive tests: 2 failed tests in a row, last on 2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "Reconciliation of the gateway ledger with the usage log",
+      "owner": "Head of AI Platform",
+      "type": "detective",
+      "automated": true,
+      "key": true,
+      "frequency_months": 1,
+      "requirements": [
+        "R06"
+      ],
+      "tests": 2,
+      "last_test": "2026-11-30",
+      "last_result": "pass",
+      "next_test_due": "2027-01-30",
+      "status": "effective",
+      "independently_tested": true,
+      "findings": []
+    },
+    {
+      "id": "C07",
+      "title": "Finance sign-off of scaled use cases",
+      "owner": "Head of Group Controlling",
+      "type": "detective",
+      "automated": false,
+      "key": false,
+      "frequency_months": 1,
+      "requirements": [
+        "R07"
+      ],
+      "tests": 2,
+      "last_test": "2026-11-30",
+      "last_result": "pass",
+      "next_test_due": "2027-01-30",
+      "status": "effective",
+      "independently_tested": true,
+      "findings": []
+    },
+    {
+      "id": "C08",
+      "title": "Pilots older than six months",
+      "owner": "AI Governance Office",
+      "type": "detective",
+      "automated": true,
+      "key": false,
+      "frequency_months": 1,
+      "requirements": [
+        "R08"
+      ],
+      "tests": 2,
+      "last_test": "2026-11-30",
+      "last_result": "pass",
+      "next_test_due": "2027-01-30",
+      "status": "effective",
+      "independently_tested": true,
+      "findings": []
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "EX-01",
+      "requirement": "R06",
+      "business_unit": "Insurance",
+      "reason": "The underwriting score runs on the insurer's own servers",
+      "compensating_control": "Quarterly export of its decision log",
+      "approved_by": "Chief Information Security Officer",
+      "approved_on": "2026-06-01",
+      "expires_on": "2026-12-20",
+      "status": "active",
+      "state": "active",
+      "days_to_expiry": 20,
+      "policy": "POL-02"
+    }
+  ],
+  "attestations": [
+    {
+      "policy": "POL-01",
+      "business_unit": "Customer advisers",
+      "period": "2026",
+      "in_scope": 60,
+      "attested": 52,
+      "pct": 86.7
+    },
+    {
+      "policy": "POL-01",
+      "business_unit": "Life underwriters",
+      "period": "2026",
+      "in_scope": 28,
+      "attested": 26,
+      "pct": 92.9
+    },
+    {
+      "policy": "POL-01",
+      "business_unit": "Recruiters and hiring managers",
+      "period": "2026",
+      "in_scope": 30,
+      "attested": 11,
+      "pct": 36.7
+    },
+    {
+      "policy": "POL-01",
+      "business_unit": "Payments investigators",
+      "period": "2026",
+      "in_scope": 24,
+      "attested": 21,
+      "pct": 87.5
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-01",
+      "control": "C05",
+      "raised_on": "2026-10-30",
+      "due_on": "2026-11-20",
+      "owner": "Head of Payments",
+      "status": "open",
+      "closed_on": null,
+      "overdue": true,
+      "days_overdue": 10
+    }
+  ],
+  "framework_findings": []
+}

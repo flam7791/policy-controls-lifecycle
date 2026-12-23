@@ -1,0 +1,2 @@
+id,requirement,business_unit,reason,compensating_control,approved_by,approved_on,expires_on,status
+EX-01,R06,Insurance,The underwriting score runs on the insurer's own servers,Quarterly export of its decision log,Chief Information Security Officer,2026-06-01,2026-12-20,active
