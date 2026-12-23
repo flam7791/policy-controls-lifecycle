@@ -29,49 +29,61 @@ def load_rules(path=CONFIG):
     return load_json(path)
 
 
+def _positive_int(x) -> bool:
+    return isinstance(x, int) and x > 0
+
+
+def _check_policy(n: int, p: dict, seen: set, requirements: set) -> list[str]:
+    missing = [f for f in ("id", "title", "version", "status") if not p.get(f)]
+    if missing:
+        return [f"policy {n}: missing {', '.join(missing)}"]
+    pid, out = p["id"], []
+    if pid in seen:
+        out.append(f"policy {n}: duplicate id")
+    seen.add(pid)
+    if p["status"] not in POLICY_STATUS:
+        out.append(f"{pid}: status must be one of {', '.join(POLICY_STATUS)}")
+    if p["status"] == "approved" and not (p.get("approved_on") and DATE.match(str(p["approved_on"]))):
+        out.append(f"{pid}: an approved policy needs approved_on as YYYY-MM-DD")
+    if not _positive_int(p.get("review_months")):
+        out.append(f"{pid}: review_months must be a positive whole number")
+    for r in p.get("requirements", []):
+        if not r.get("id") or not r.get("text"):
+            out.append(f"{pid}: a requirement needs an id and a text")
+            continue
+        if r["id"] in requirements:
+            out.append(f"{pid}: duplicate requirement id {r['id']}")
+        requirements.add(r["id"])
+    return out
+
+
+def _check_control(n: int, c: dict, seen: set, requirements: set) -> list[str]:
+    if not c.get("id") or not c.get("title"):
+        return [f"control {n}: missing id or title"]
+    cid, out = c["id"], []
+    if cid in seen:
+        out.append(f"control {n}: duplicate id")
+    seen.add(cid)
+    if c.get("type") not in CONTROL_TYPES:
+        out.append(f"{cid}: type must be preventive or detective")
+    if not _positive_int(c.get("frequency_months")):
+        out.append(f"{cid}: frequency_months must be a positive whole number")
+    return out + [f"{cid}: maps to a requirement that does not exist" for r in c.get("requirements", []) if r not in requirements]
+
+
 def validate_framework(fw: dict) -> list[str]:
     """Problems that stop the run. Messages name IDs and fields; they never quote free text."""
-    out: list[str] = []
-    pols = fw.get("policies")
-    if not isinstance(pols, list) or not pols:
+    policies = fw.get("policies")
+    if not isinstance(policies, list) or not policies:
         return ["framework has no policies"]
-    seen_p, seen_r = set(), set()
-    for i, p in enumerate(pols, 1):
-        missing = [f for f in ("id", "title", "version", "status") if not p.get(f)]
-        if missing:
-            out.append(f"policy {i}: missing {', '.join(missing)}")
-            continue
-        if p["id"] in seen_p:
-            out.append(f"policy {i}: duplicate id")
-        seen_p.add(p["id"])
-        if p["status"] not in POLICY_STATUS:
-            out.append(f"{p['id']}: status must be one of {', '.join(POLICY_STATUS)}")
-        if p["status"] == "approved" and not (p.get("approved_on") and DATE.match(str(p["approved_on"]))):
-            out.append(f"{p['id']}: an approved policy needs approved_on as YYYY-MM-DD")
-        if not isinstance(p.get("review_months"), int) or p["review_months"] <= 0:
-            out.append(f"{p['id']}: review_months must be a positive whole number")
-        for r in p.get("requirements", []):
-            if not r.get("id") or not r.get("text"):
-                out.append(f"{p['id']}: a requirement needs an id and a text")
-                continue
-            if r["id"] in seen_r:
-                out.append(f"{p['id']}: duplicate requirement id {r['id']}")
-            seen_r.add(r["id"])
-    seen_c = set()
-    for i, c in enumerate(fw.get("controls", []), 1):
-        if not c.get("id") or not c.get("title"):
-            out.append(f"control {i}: missing id or title")
-            continue
-        if c["id"] in seen_c:
-            out.append(f"control {i}: duplicate id")
-        seen_c.add(c["id"])
-        if c.get("type") not in CONTROL_TYPES:
-            out.append(f"{c['id']}: type must be preventive or detective")
-        if not isinstance(c.get("frequency_months"), int) or c["frequency_months"] <= 0:
-            out.append(f"{c['id']}: frequency_months must be a positive whole number")
-        for r in c.get("requirements", []):
-            if r not in seen_r:
-                out.append(f"{c['id']}: maps to a requirement that does not exist")
+    out: list[str] = []
+    seen_policies: set = set()
+    seen_controls: set = set()
+    requirements: set = set()
+    for n, p in enumerate(policies, 1):
+        out += _check_policy(n, p, seen_policies, requirements)
+    for n, c in enumerate(fw.get("controls", []), 1):
+        out += _check_control(n, c, seen_controls, requirements)
     return out
 
 
